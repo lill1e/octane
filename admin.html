@@ -44,8 +44,6 @@
     <main>
         <div class="container">
             <h2>Welcome <span id="username"></span></h2>
-            <h3><span id="users-count">0</span> Users:</h3>
-            <div class="users"></div>
             <h3><span id="uploads-count">0</span> Uploads:</h3>
             <div class="uploads"></div>
         </div>
@@ -96,7 +94,6 @@
                 else usernames[video.owner].count++
             })
             console.log(usernames)
-            document.getElementById("users-count").innerText = Object.keys(usernames).length
             document.getElementById("uploads-count").innerText = data.length
             document.getElementsByClassName("uploads")[0].innerHTML = data.map(obj =>
                     `
@@ -117,17 +114,6 @@
                             </div>
                         </div>
                     `).join("\n")
-
-            document.getElementsByClassName("users")[0].innerHTML = Object.entries(usernames).map(([userId, user]) =>
-                `
-                <div class="user">
-                    <img class="disabled" src="${user.pfp}" alt="User Image">
-                    <div class="user-details">
-                        <h3><a class="dim disabled">${user.username}</a> (${userId})</h3>
-                        <p><span>${user.count}</span> Uploads</p>
-                    </div>
-                </div>
-                `).join("\n")
 
             document.querySelectorAll(".disabled").forEach(v => v.addEventListener("click", () => alert("Feature Disabled")))
 
