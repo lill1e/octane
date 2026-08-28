@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>octane</title>
     <!-- add your own favicon - https://favicon.io/ -->
-    <link rel="shortcut icon" href="/images/logo.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="./images/logo.svg" type="image/x-icon">
     <!-- reset default browser stylesheet -->
-    <link rel="stylesheet" href="/css/modern-normalize.css">
+    <link rel="stylesheet" href="./css/modern-normalize.css">
     <!-- add google font and other resources here -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=delete,link_2,lock,lock_open,menu" />
@@ -16,13 +16,13 @@
         rel="stylesheet">
 
     <!-- custom styles -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body>
     <nav>
         <div class="logo-box dim">
-            <img class="logo" src="/images/logo.svg" alt="logo">
+            <img class="logo" src="./images/logo.svg" alt="logo">
             <h1>octane</h1>
         </div>
         <div class="menu-items">
@@ -32,8 +32,8 @@
                 </span>
             </p>
             <ul id="menu-logged-in" class="hidden menu">
-                <li><a class="dim" href="admin.html">Admin</a></li>
-                <li><a class="dim" href="dashboard.html">Dashboard</a></li>
+                <li><a class="dim" href="./admin.html">Admin</a></li>
+                <li><a class="dim" href="./dashboard.html">Dashboard</a></li>
                 <li><a id="logout" class="dim" href="#">Logout</a></li>
             </ul>
             <ul id="menu-logged-out" class="hidden">
@@ -52,11 +52,11 @@
     </main>
     <footer>
         <div class="logo-box">
-            <img class="logo" src="images/logo.svg" alt="logo">
+            <img class="logo" src="./images/logo.svg" alt="logo">
         </div>
         <div class="footer-buttons">
             <a class="rounded-btn black-white-btn" href="https://github.com/lill1e/octane">Source Code</a>
-            <a class="rounded-btn black-white-btn" href="wiki.html">Wiki</a>
+            <a class="rounded-btn black-white-btn" href="./wiki.html">Wiki</a>
         </div>
     </footer>
 
@@ -86,8 +86,8 @@
                 "visible": true,
                 "duration": 3,
                 "username": "root",
-                "user_pfp": "images/user.jpg",
-                "image": "images/reggie.png"
+                "user_pfp": "./images/user.jpg",
+                "image": "./images/reggie.png"
             }
         ]).then(data => {
             let usernames = {}
@@ -101,11 +101,11 @@
             document.getElementsByClassName("uploads")[0].innerHTML = data.map(obj =>
                     `
                         <div class="upload">
-                            <img onClick="document.location.href = \`video.html\`" src="${obj.image}" alt="Video Thumbnail">
+                            <img onClick="document.location.href = \`./video.html\`" src="${obj.image}" alt="Video Thumbnail">
                             <div class="video-text">
                                 <div class="video-details">
                                     <h3><a class="lock ${obj.visible ? "public" : "private"}"><span class="material-symbols-outlined">${obj.visible ? "lock_open" : "lock"}</span></a><a class="video-link dim"
-                                            href="video.html">${obj.title}</a></h3>
+                                            href="./video.html">${obj.title}</a></h3>
                                     <p>${getTime(obj.duration)}</p>
                                 </div>
                                 <div class="upload-buttons">
